@@ -1,0 +1,11 @@
+python-telegram-bot
+yookassa
+requests
+SQLAlchemy
+Flask
+python-dotenv
+alembic
+greenlet
+qrcode
+Pillow
+apscheduler

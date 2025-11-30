@@ -1,0 +1,34 @@
+# Telegram Bot Token
+TELEGRAM_BOT_TOKEN = 'YOUR_TELEGRAM_BOT_TOKEN'
+
+# YooKassa
+YOOKASSA_SHOP_ID = 'YOUR_YOOKASSA_SHOP_ID'
+YOOKASSA_SECRET_KEY = 'YOUR_YOOKASSA_SECRET_KEY'
+WEBHOOK_URL = 'YOUR_WEBHOOK_URL' # e.g. https://yourdomain.com/yookassa-webhook
+
+# Database
+# Use 'sqlite:///shop_bot.db' for SQLite or 'postgresql://user:password@host:port/dbname' for PostgreSQL
+DATABASE_URL = "postgresql://user:password@host:port/database_name"
+
+# Free trial
+FREE_TRIAL_ENABLED = True
+FREE_TRIAL_DAYS = 3
+
+# Admins
+ADMIN_TELEGRAM_IDS = [123456789]  # Replace with your Telegram ID
+
+# Referral System
+REFERRAL_BONUS_AMOUNT = 50.0  # Amount in RUB
+REFERRAL_PAYMENTS_THRESHOLD = 1 # Number of payments a referral needs to make
+
+# CryptoBot
+CRYPTOBOT_TOKEN = 'YOUR_CRYPTOBOT_API_TOKEN'
+
+# Force Subscribe
+FORCE_SUBSCRIBE_CHANNEL = '@your_channel_username'  # e.g. -1001234567890 or @channel_username
+
+# CAPTCHA
+CAPTCHA_SITE_KEY = 'pk_demo_astracat_captcha_public'
+CAPTCHA_SECRET_KEY = 'YOUR_CAPTCHA_SECRET_KEY'
+CAPTCHA_VERIFY_URL = "https://astracaph.vercel.app/public/api/v1/verify"
+APP_URL = 'http://localhost:8000' # Your bot's public URL
