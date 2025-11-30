@@ -1,0 +1,17 @@
+# Config file
+config.py
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database
+*.db
+*.sqlite3
+
+# Environment
+.env
+venv/
+env/
