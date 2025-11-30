@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPTCHA Verification</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        #message { text-align: center; padding: 20px; border-radius: 8px; background-color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div id="captcha-container">
+    <iframe src="https://astracaph.vercel.app/captcha/widget?siteKey={{ site_key }}&theme=dark" width="350" height="500" frameborder="0" scrolling="no"></iframe>
+</div>
+
+<div id="message" style="display: none;">
+    <h2>Verification successful!</h2>
+    <p>You can now return to the bot.</p>
+</div>
+
+<script>
+    window.addEventListener("message", (event) => {
+        if (event.origin !== "https://astracaph.vercel.app") {
+            return;
+        }
+        if (event.data.type === 'astracaph-verified') {
+            const { token, success } = event.data.detail;
+            if (success) {
+                document.getElementById('captcha-container').style.display = 'none';
+                document.getElementById('message').style.display = 'block';
+
+                fetch("/verify-captcha", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ token: token, session_id: "{{ session_id }}" }),
+                });
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
